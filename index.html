@@ -1,0 +1,981 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NURTEXIA｜公式LINE × 顧客教育で顧客単価2倍を目指す</title>
+<link rel="icon" href="images/nurtexia-mark.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@700;900&family=Shippori+Mincho+B1:wght@800&display=swap">
+<style>
+/* Layout: チャット画面とリッチメニューを“LPの部品”として使う。縦1カラム基調、主要セクションは2カラム→スマホで1カラム */
+:root{
+  --bg:#F5F8F4; --surface:#FFFFFF; --ink:#15231B; --muted:#56675C; --line:#DAE4DC;
+  --accent:#0C9A57; --accent-ink:#FFFFFF; --accent-soft:#E2F3E8; --deep:#0F3B29; --deep-ink:#EAF5EE; --sun:#E9A325;
+  --bubble-me:#C9EFD6;
+  --red:#D93D55; --marker:#FFE45C; --band:#1E9C95; --cream:#FAFAE4;
+  --teal:#11908A; --orange:#E5850B; --yellow:#F5B800; --gold:#C99A2E;
+  --hero-base:#FFFFFF; --hero-tint:#E4F2EC; --glow1:#CBEBDA; --glow2:#FFF0C7;
+  --gold-grad:linear-gradient(160deg,#FFF1B8 0%,#E8B746 32%,#B5832A 55%,#F5D77E 76%,#C08E2C 100%);
+  --f-head:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  --f-serif:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;
+  --f-display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;
+  --f-body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --f-num:"Outfit","Noto Sans JP",sans-serif;
+  --r:18px; --maxw:1120px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1411; --surface:#15201A; --ink:#E6EFE9; --muted:#9BAEA2; --line:#25352C;
+  --accent:#2EC27A; --accent-ink:#04130B; --accent-soft:#163626; --deep:#0A2519; --deep-ink:#E2F2E8; --sun:#F0B54A;
+  --bubble-me:#1F5A3B; --teal:#27B3AA; --orange:#F5A43A; --hero-base:#0D1411; --hero-tint:#11261C; --glow1:#1A3F2C; --glow2:#2C2713; --red:#FF7A8C; --marker:#6E5B12; --band:#17706A; --cream:#161B12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1411; --surface:#15201A; --ink:#E6EFE9; --muted:#9BAEA2; --line:#25352C;
+  --accent:#2EC27A; --accent-ink:#04130B; --accent-soft:#163626; --deep:#0A2519; --deep-ink:#E2F2E8; --sun:#F0B54A;
+  --bubble-me:#1F5A3B; --teal:#27B3AA; --orange:#F5A43A; --hero-base:#0D1411; --hero-tint:#11261C; --glow1:#1A3F2C; --glow2:#2C2713; --red:#FF7A8C; --marker:#6E5B12; --band:#17706A; --cream:#161B12; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.35;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:88px}
+.eyebrow{font-family:var(--f-num);font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.sec-head{display:grid;gap:12px;margin-bottom:44px;max-width:720px}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px);font-weight:900}
+.sec-head p{color:var(--muted)}
+.tmp{display:inline-block;font-family:var(--f-body);font-size:11px;font-weight:700;line-height:1;padding:4px 6px;border-radius:4px;background:var(--sun);color:#2A1B00;vertical-align:middle;letter-spacing:0}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;text-decoration:none;border-radius:999px;padding:16px 28px;font-size:16px;border:2px solid transparent;cursor:pointer;font-family:var(--f-body);transition:transform .15s ease, box-shadow .15s ease}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn-line{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn-line:hover{transform:translateY(2px);box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-ghost:hover{background:var(--surface)}
+.btn svg{width:22px;height:22px;flex:none}
+
+/* Header */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;text-decoration:none;flex:none}
+.logo img{display:block;height:64px;width:auto}
+.logo .lg-dark,.f-logo .lg-dark{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lg-light{display:none}:root:not([data-theme="light"]) .lg-dark{display:block}}
+:root[data-theme="dark"] .lg-light{display:none}
+:root[data-theme="dark"] .lg-dark{display:block}
+@media (max-width:640px){.logo img{height:52px}}
+.one-plan{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
+.plan-side{background:var(--deep);color:var(--deep-ink);border-radius:var(--r);padding:30px 26px;display:grid;gap:16px;align-content:start}
+.plan-side h3{font-size:20px}
+.plan-side ol{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.plan-side li{display:grid;grid-template-columns:4.5em 1fr;gap:12px;font-size:14px;line-height:1.7}
+.plan-side li b{font-family:var(--f-num);color:var(--sun);font-size:13px;padding-top:2px}
+.plan-side li span{color:color-mix(in srgb,var(--deep-ink) 80%,transparent)}
+.plan-side li strong{display:block;color:var(--deep-ink)}
+.monthly{font-size:14px;color:var(--muted)}
+@media (max-width:900px){.one-plan{grid-template-columns:1fr}}
+.case-grid.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.case-grid.two{grid-template-columns:1fr}}
+.nav{display:flex;gap:24px;font-size:14px;font-weight:500}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.hdr .btn{padding:10px 18px;font-size:14px;box-shadow:none}
+@media (max-width:900px){.nav{display:none}}
+
+/* Hero */
+.hero{padding-block:56px 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero-copy{display:grid;gap:24px;min-width:0}
+.for{display:flex;flex-wrap:wrap;gap:8px}
+.for span{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+.hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:900;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.22em;background:var(--sun);opacity:.35;z-index:-1;border-radius:4px}
+.hero .lead{font-size:clamp(16px,1.6vw,18px);color:var(--muted);max-width:34em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-note{font-size:13px;color:var(--muted)}
+.proof{display:flex;flex-wrap:wrap;gap:28px;padding-top:8px}
+.proof div{display:grid;line-height:1.3}
+.proof b{font-family:var(--f-num);font-size:30px;font-weight:800}
+.proof b small{font-size:15px;margin-left:2px}
+.proof span{font-size:12px;color:var(--muted)}
+
+/* Phone mock */
+.phone{justify-self:center;width:min(340px,100%);aspect-ratio:9/18.5;max-width:100%;border-radius:44px;background:var(--ink);padding:12px;box-shadow:0 30px 60px -20px rgba(15,59,41,.35);position:relative}
+.screen{height:100%;border-radius:34px;background:#8CA9B9;overflow:hidden;display:flex;flex-direction:column}
+:root{--chat-bg:#93AEBE}
+.chat-top{background:#2A3A44;color:#fff;font-size:13px;font-weight:700;padding:28px 16px 10px;display:flex;align-items:center;gap:8px}
+.chat-top i{width:22px;height:22px;border-radius:50%;background:var(--accent);display:block}
+.chat{flex:1;padding:12px;display:flex;flex-direction:column;gap:9px;background:var(--chat-bg);overflow:hidden}
+.msg{max-width:82%;font-size:12.5px;line-height:1.55;padding:8px 11px;border-radius:16px;background:#fff;color:#15231B;opacity:0;transform:translateY(6px);animation:pop .4s ease forwards}
+.msg.me{align-self:flex-end;background:#8DE07A;}
+.msg small{display:block;font-size:10px;color:#56675C;margin-top:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{font-size:11px;background:#fff;border:1.5px solid var(--accent);color:#0C7A45;border-radius:999px;padding:3px 9px;font-weight:700}
+.coupon{border:2px dashed #E9A325;border-radius:10px;padding:6px 8px;margin-top:6px;text-align:center;font-weight:700;color:#8A5A00}
+.msg:nth-child(1){animation-delay:.2s}.msg:nth-child(2){animation-delay:.9s}.msg:nth-child(3){animation-delay:1.6s}.msg:nth-child(4){animation-delay:2.3s}
+@keyframes pop{to{opacity:1;transform:none}}
+.rich{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#C7D3CB}
+.rich div{background:#fff;color:#15231B;font-size:10.5px;font-weight:700;text-align:center;padding:12px 2px;line-height:1.3}
+.rich div:nth-child(1){background:var(--accent);color:#fff}
+@media (prefers-reduced-motion:reduce){.msg{animation:none;opacity:1;transform:none}.btn{transition:none}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.phone{width:min(300px,100%)}}
+
+/* Hero v2 (参考FVの型: 斜め帯ラベル＋極太見出し＋強調語＋メダル帯) */
+.hdr .wrap{height:76px}
+.hdr-cta{display:flex;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 22px;border-radius:999px;font-weight:900;font-size:13px;line-height:1.4;text-align:center;text-decoration:none;letter-spacing:.08em;font-family:var(--f-head);transition:transform .15s ease}
+.pill:hover{transform:translateY(-1px)}
+.pill:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.pill svg{width:14px;height:14px;flex:none}
+.pill-line{background:var(--accent);color:var(--accent-ink)}
+.pill-mail{background:var(--yellow);color:#3A2600}
+@media (max-width:640px){.pill-mail{display:none}.pill{padding:7px 12px 7px 16px;font-size:12px}}
+.hero{position:relative;isolation:isolate;padding-block:44px 48px}
+.hero-bg{position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(circle at 70% 22%, color-mix(in srgb,var(--hero-base) 70%,transparent) 0 3%, transparent 3.4%),
+  radial-gradient(circle at 88% 60%, color-mix(in srgb,var(--hero-base) 60%,transparent) 0 4%, transparent 4.5%),
+  radial-gradient(circle at 62% 78%, color-mix(in srgb,var(--glow2) 80%,transparent) 0 5%, transparent 5.6%),
+  radial-gradient(45% 60% at 80% 35%, var(--glow1), transparent 70%),
+  radial-gradient(35% 45% at 96% 90%, var(--glow2), transparent 70%),
+  linear-gradient(90deg, var(--hero-base) 0 38%, var(--hero-tint) 100%)}
+.hero .hero-copy{gap:18px}
+.band{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.band-in{display:inline-block;background:var(--teal);color:#fff;font-family:var(--f-head);font-weight:900;font-size:clamp(20px,2.8vw,32px);line-height:1.3;padding:6px 44px 6px 22px;clip-path:polygon(0 0,100% 0,calc(100% - 28px) 100%,0 100%)}
+.band-in b{font-family:var(--f-num);font-weight:800;font-size:1.4em;margin:0 .1em}
+.band small{font-size:12px;color:var(--muted)}
+.hero-sub{font-family:var(--f-head);font-weight:900;font-size:clamp(17px,2.1vw,24px);line-height:1.55;color:var(--teal)}
+.hero .hero-h{font-family:var(--f-head);font-weight:900;font-size:clamp(46px,7.2vw,92px);line-height:1.12;letter-spacing:-.03em;color:var(--ink)}
+.hero .hero-h .dot{color:var(--accent)}
+.tool-badges{display:flex;flex-wrap:wrap;gap:8px}
+.tool-badges span{font-family:var(--f-head);font-weight:900;font-size:14px;padding:5px 14px;border-radius:8px;border:2px solid var(--accent);color:var(--accent);background:var(--hero-base)}
+.hero-body{font-family:var(--f-head);font-weight:700;font-size:clamp(16px,1.8vw,21px);line-height:1.8;max-width:30em}
+.hero-body mark{background:none;color:var(--orange);font-weight:900;font-size:1.12em}
+/* Awards strip */
+.awards{padding-block:32px 28px;background:var(--surface);border-bottom:1px solid var(--line)}
+.awards .wrap{display:grid;grid-template-columns:auto 1fr;gap:20px 40px;align-items:center}
+.aw-lead{display:flex;align-items:center;gap:8px}
+.laurel{width:40px;height:112px;color:var(--gold);flex:none}
+.laurel.r{transform:scaleX(-1)}
+.aw-lead p{font-family:var(--f-head);font-weight:900;font-size:17px;line-height:1.5}
+.aw-big{display:block;font-family:var(--f-serif);font-size:clamp(40px,5vw,58px);line-height:1.15;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.medals-row{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.medals{display:flex;gap:18px;justify-content:center;align-items:center}
+.medal{width:166px;aspect-ratio:1;max-width:100%;border-radius:50%;padding:7px;background:var(--gold-grad);position:relative;box-shadow:0 10px 20px -10px rgba(110,70,0,.55)}
+.medal-in{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 32%,#2D7C40,#0F391D 76%);border:2px solid rgba(255,232,160,.55);display:grid;place-content:center;justify-items:center;text-align:center;padding-bottom:26px}
+.m-top{color:#FBE9A8;font-family:var(--f-head);font-weight:900;font-size:13px;line-height:1.35}
+.medal b{font-family:var(--f-serif);font-size:54px;line-height:1.05;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.medal b small{font-size:22px}
+.m-unit{color:#FBE9A8;font-size:11px;font-weight:700;margin-top:-2px}
+.ribbon{position:absolute;left:-8px;right:-8px;bottom:16px;background:var(--gold-grad);color:#3A2600;font-family:var(--f-head);font-size:11px;font-weight:900;text-align:center;padding:4px 0;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%)}
+.aw-note{grid-column:1/-1;font-size:11.5px;color:var(--muted);line-height:1.6}
+@media (max-width:980px){.awards .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}.aw-lead .laurel{display:none}}
+@media (max-width:600px){.medals-row .laurel{display:none}.medals{gap:8px;width:100%}.medal{flex:1 1 0;width:auto;max-width:132px;padding:5px}.medal-in{padding-bottom:18px}.m-top{font-size:10px}.medal b{font-size:34px}.medal b small{font-size:15px}.m-unit{font-size:9px}.ribbon{font-size:8.5px;bottom:10px;left:-4px;right:-4px}}
+@media (prefers-reduced-motion:reduce){.pill{transition:none}}
+
+/* Pain */
+/* Wants */
+.wants{background:var(--surface)}
+.slash-head{display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,28px);text-align:center;font-family:var(--f-head);font-weight:900;color:var(--teal);font-size:clamp(22px,3.8vw,44px);line-height:1.4;margin-bottom:52px}
+.sl{flex:none;width:12px;height:1.9em;border-left:4px solid var(--teal);border-right:4px solid var(--teal)}
+.sl.l{transform:skewX(25deg)}
+.sl.r{transform:skewX(-25deg)}
+.wants-grid{display:grid;grid-template-columns:1fr minmax(200px,250px) 1fr;gap:24px 32px;align-items:center}
+.w-col{display:grid;gap:22px;min-width:0}
+.w-col.l .want:nth-child(even){transform:translateX(-26px)}
+.w-col.r .want:nth-child(even){transform:translateX(26px)}
+.want{background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 22px -12px rgba(15,59,41,.3);padding:18px 22px;font-family:var(--f-head);font-weight:700;font-size:clamp(16px,1.6vw,19px);line-height:1.7;letter-spacing:.04em}
+.want em{font-style:normal;color:var(--red);font-weight:900}
+.hub{aspect-ratio:1;max-width:100%;border-radius:50%;background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--accent) 65%,#fff),var(--accent) 58%,var(--teal));color:var(--accent-ink);display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;box-shadow:0 0 0 12px var(--accent-soft),0 0 0 13px var(--line)}
+.hub svg{width:64px;height:64px}
+.hub b{font-family:var(--f-head);font-weight:900;font-size:20px;line-height:1.45}
+@media (max-width:900px){.wants-grid{grid-template-columns:1fr}.hub{width:190px;justify-self:center;order:-1;margin-bottom:12px}.w-col .want:nth-child(even){transform:none}}
+/* Band heading */
+.band-head{background:var(--band);color:#fff;text-align:center;font-family:var(--f-head);font-weight:900;font-size:clamp(20px,2.8vw,32px);line-height:1.55;letter-spacing:.06em;padding-block:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* Empathy */
+.empathy,.worries{padding-block:0 76px;background:linear-gradient(180deg,var(--hero-tint),var(--bg) 70%)}
+.emp-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;padding-top:60px}
+.notif{display:grid;gap:12px;max-width:380px;width:100%;justify-self:center}
+.nt{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:0 12px 24px -14px rgba(15,59,41,.4)}
+.nt:nth-child(odd){transform:translateX(-12px) rotate(-1.5deg)}
+.nt:nth-child(even){transform:translateX(12px) rotate(1deg)}
+.nt-app{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.nt b{font-size:14px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nt small{font-family:var(--f-num);font-size:12px;color:var(--muted)}
+.nt-badge{justify-self:end;background:var(--red);color:#fff;font-weight:900;font-size:13px;padding:6px 14px;border-radius:999px}
+.emp-text{display:grid;gap:28px;font-family:var(--f-head);min-width:0}
+.emp-text .emp-lines{font-size:clamp(16px,1.7vw,19px);line-height:2.1;color:var(--muted);letter-spacing:.06em}
+.marker-text{font-weight:900;font-size:clamp(17px,1.9vw,21px);line-height:2.1;letter-spacing:.04em}
+.marker-text span{background:linear-gradient(transparent 62%,var(--marker) 62%)}
+@media (max-width:860px){.emp-grid{grid-template-columns:1fr;gap:36px}}
+/* Worries */
+.wor-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center;padding-top:56px}
+.checks{list-style:none;margin:0;padding:0;display:grid;min-width:0}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:14px;padding-block:16px;border-bottom:1px dashed color-mix(in srgb,var(--muted) 55%,transparent);font-family:var(--f-head);font-weight:700;font-size:clamp(16px,1.7vw,19px);letter-spacing:.04em;line-height:1.6}
+.checks li::before{content:"";width:22px;height:22px;margin-top:4px;border-radius:4px;background:var(--band) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.qmarks{position:relative;height:300px}
+.qmarks span{position:absolute;font-family:var(--f-serif);color:var(--teal);font-weight:800;line-height:1}
+.qmarks span:nth-child(1){left:6%;top:12%;font-size:120px;transform:rotate(-12deg);opacity:.9}
+.qmarks span:nth-child(2){left:38%;top:0;font-size:170px;transform:rotate(8deg)}
+.qmarks span:nth-child(3){left:74%;top:16%;font-size:86px;transform:rotate(14deg);opacity:.65}
+.qmarks span:nth-child(4){left:18%;top:58%;font-size:78px;transform:rotate(-6deg);opacity:.5}
+.qmarks span:nth-child(5){left:60%;top:56%;font-size:110px;transform:rotate(-10deg);opacity:.8}
+@media (max-width:860px){.wor-grid{grid-template-columns:1fr}.qmarks{display:none}}
+.pain-answer{margin-top:56px;text-align:center;font-family:var(--f-head);font-weight:900;font-size:clamp(20px,2.8vw,32px);line-height:1.5}
+.pain-answer::before{content:"";display:block;width:0;height:0;margin:0 auto 22px;border-left:22px solid transparent;border-right:22px solid transparent;border-top:22px solid var(--accent)}
+.pain-answer span{color:var(--accent)}
+
+/* Features (実現できること) */
+.feat{background:var(--surface)}
+.feat-title{text-align:center;font-family:var(--f-head);font-weight:900;font-size:clamp(26px,4vw,44px)}
+.feat-title em{font-style:normal;color:var(--accent)}
+.feat-title::after{content:"";display:block;width:64px;height:5px;border-radius:3px;background:var(--accent);margin:18px auto 0}
+.feat-intro{text-align:center;color:var(--muted);max-width:42em;margin:20px auto 48px}
+.feats{display:grid;gap:28px}
+.fcard{background:var(--cream);border-radius:20px;padding:clamp(20px,4vw,44px);display:grid;gap:18px;min-width:0}
+.fcard h3{display:flex;align-items:center;gap:12px;font-family:var(--f-head);font-weight:900;font-size:clamp(19px,2.3vw,26px);color:var(--accent);line-height:1.4}
+.fno{flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-num);font-weight:800;font-size:16px}
+.fcard>p{color:var(--muted);font-size:15px;max-width:62em}
+.fig{background:var(--surface);border-radius:14px;padding:clamp(16px,3vw,32px);min-width:0}
+.fig.scroll{overflow-x:auto}
+/* 01 segment flow */
+.seg{display:grid;grid-template-columns:minmax(130px,1fr) 60px minmax(150px,1.2fr) minmax(150px,1.2fr);gap:12px 14px;min-width:580px;align-items:center}
+.seg .hd{font-weight:900;font-size:13px;text-align:center;background:var(--accent-soft);border-radius:6px;padding:6px;font-family:var(--f-head)}
+.seg .hd.top{grid-column:3/-1;border:2px solid var(--accent);background:var(--surface)}
+.src{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;font-family:var(--f-head);line-height:1.4}
+.src i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900;background:var(--accent-soft);color:var(--accent)}
+.arw{background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px;padding:10px 24px 10px 12px;line-height:1.4;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);font-family:var(--f-head)}
+.arw.alt{background:var(--accent-soft);color:var(--ink)}
+.greet{grid-column:2;grid-row:3/span 3;align-self:stretch;writing-mode:vertical-rl;border:2.5px solid var(--ink);border-radius:6px;display:grid;place-items:center;font-weight:900;letter-spacing:.3em;font-family:var(--f-head);background:var(--surface)}
+/* 02 CRM */
+.crm-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center}
+.crm{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);font-size:14px;box-shadow:0 14px 28px -18px rgba(15,59,41,.4)}
+.crm-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ava{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:900}
+.crm-head b{font-size:18px;font-family:var(--f-head)}
+.crm-tag{margin-left:auto;font-size:12px;font-weight:700;background:var(--accent);color:var(--accent-ink);padding:3px 10px;border-radius:999px}
+.crm-tabs{display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.crm-tabs span{font-size:12.5px;padding:8px 12px;color:var(--muted);white-space:nowrap}
+.crm-tabs .on{color:var(--accent);border-bottom:3px solid var(--accent);font-weight:700}
+.crm-rows{margin:0;padding:8px 12px 12px;display:grid;gap:4px}
+.crm-rows div{display:grid;grid-template-columns:7em 1fr;gap:12px;padding:8px 10px;border-radius:6px;border-bottom:1px solid var(--line)}
+.crm-rows .hl{outline:2.5px solid var(--red);outline-offset:-2px;border-bottom-color:transparent}
+.crm-rows dt{color:var(--muted);font-size:12.5px}
+.crm-rows dd{margin:0;font-weight:700;min-width:0}
+.t{display:inline-block;font-size:11.5px;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:4px;margin:0 4px 4px 0;font-weight:700}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.points li{display:grid;grid-template-columns:12px 1fr;gap:12px;font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.6}
+.points li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:7px}
+.points li b{color:var(--red)}
+@media (max-width:760px){.crm-wrap{grid-template-columns:1fr}}
+/* 03 reminder */
+.remind{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px 14px;align-items:stretch}
+.rm-step{display:grid;grid-template-rows:auto 1fr;gap:10px;min-width:0}
+.rm-step h4{margin:0;text-align:center;font-family:var(--f-head);font-weight:900;color:var(--accent);font-size:clamp(20px,2.4vw,28px)}
+.rm-msg{border:3px solid var(--muted);background:var(--surface);padding:14px 16px;font-family:var(--f-head);font-weight:700;font-size:15px;line-height:1.65}
+.rm-arrow{align-self:center;margin-top:44px;width:36px;height:18px;color:var(--muted)}
+.rm-bracket{grid-column:1/-1;height:22px;border:3px solid var(--muted);border-top:0;margin:4px 14% 0}
+.rm-result{grid-column:1/-1;text-align:center;color:var(--red);font-family:var(--f-head);font-weight:900;font-size:clamp(18px,2.4vw,26px)}
+@media (max-width:760px){.remind{grid-template-columns:1fr}.rm-arrow{transform:rotate(90deg);justify-self:center;margin:0}.rm-bracket{display:none}}
+/* 04 bot */
+.bot{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:center;justify-content:center}
+.bot-chat{background:#8FAEBF;border-radius:18px;padding:14px;display:grid;gap:8px;width:100%;max-width:340px;justify-self:center}
+.bot-time{justify-self:center;font-size:11px;background:rgba(0,0,0,.28);color:#fff;border-radius:999px;padding:2px 10px}
+.b-msg{max-width:86%;font-size:13px;line-height:1.55;padding:8px 11px;border-radius:14px;background:#fff;color:#15231B}
+.b-msg.me{justify-self:end;background:#8DE07A}
+.b-msg small{display:block;font-size:10px;color:#56675C;font-weight:700;margin-bottom:2px}
+.b-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.b-btns span{font-size:11px;background:#fff;border:1.5px solid #0C9A57;color:#0C7A45;border-radius:999px;padding:3px 9px;font-weight:700}
+@media (max-width:760px){.bot{grid-template-columns:1fr}}
+/* 05 rich menu by segment */
+.rms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rm-col{display:grid;gap:12px;justify-items:center;align-content:start;min-width:0}
+.rm-who{display:grid;justify-items:center;gap:6px;font-family:var(--f-head);font-weight:900;font-size:17px}
+.rm-who i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:20px;background:var(--accent-soft);color:var(--accent);border:2px solid var(--accent)}
+.rm-phone{width:100%;max-width:220px;background:#2B2F2C;border-radius:26px;padding:10px 10px 24px;position:relative}
+.rm-phone::after{content:"";position:absolute;left:50%;bottom:7px;width:40px;height:5px;border-radius:3px;background:#5B615D;transform:translateX(-50%)}
+.rm-screen{background:#93AEBE;border-radius:16px;overflow:hidden;color:#15231B}
+.rm-talk{height:44px}
+.rm-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1.25fr 1fr;gap:2px;background:#D5DED8;aspect-ratio:3/2}
+.rm-grid.six{grid-template-rows:1fr 1fr}
+.rm-grid>div{background:#fff;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:700;padding:4px;line-height:1.3}
+.rm-grid .bn{grid-column:1/-1;font-size:14px;font-weight:900;color:#fff;background:linear-gradient(135deg,#E5850B,#D93D55)}
+.rm-grid .bn.g{background:linear-gradient(135deg,#0C9A57,#11908A)}
+.rm-grid .hot{background:#FFF4D6;color:#8A5A00}
+.rm-bar{background:#11908A;color:#fff;text-align:center;font-size:12px;font-weight:700;padding:6px}
+@media (max-width:640px){.rms{grid-template-columns:1fr;max-width:260px;margin:0 auto}}
+/* sum up */
+.sumup{text-align:center;display:grid;gap:16px;justify-items:center;margin-top:64px}
+.so{font-family:var(--f-head);font-weight:900;font-size:clamp(20px,2.4vw,26px);letter-spacing:.1em}
+.sum-main{font-family:var(--f-head);font-weight:900;font-size:clamp(22px,3.4vw,38px);line-height:1.65;color:var(--accent)}
+.sum-main .o{font-style:normal;color:var(--orange)}
+.sum-main u{text-decoration-thickness:3px;text-underline-offset:8px}
+
+/* Industry v2: 業種ごとに配色・イラスト・トークが切り替わる */
+.ind{--ind-bg:#3A1A22;--ic:#F28BA8;--ic2:#FFE1EA;--ind-ink:#F7F1EC;background:var(--ind-bg);color:var(--ind-ink);transition:background-color .6s ease;position:relative;overflow:hidden;isolation:isolate}
+.ind[data-ind="food"]{--ind-bg:#3A1C10;--ic:#FF9A52;--ic2:#FFE6D3}
+.ind[data-ind="shigyo"]{--ind-bg:#16224A;--ic:#7AA7FF;--ic2:#DCE7FF}
+.ind[data-ind="estate"]{--ind-bg:#0D2A2A;--ic:#3FD0B0;--ic2:#D3F3EA}
+.ind::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 60% at 88% 8%,color-mix(in srgb,var(--ic) 30%,transparent),transparent 70%),radial-gradient(40% 50% at 0% 100%,color-mix(in srgb,var(--ic) 18%,transparent),transparent 70%)}
+.ind .eyebrow{color:var(--ic)}
+.ind .sec-head p{color:color-mix(in srgb,var(--ind-ink) 75%,transparent)}
+.ind-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.ind-tab{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--ind-ink) 22%,transparent);background:color-mix(in srgb,var(--ind-ink) 6%,transparent);color:var(--ind-ink);cursor:pointer;font-family:var(--f-body);transition:background-color .3s,border-color .3s,transform .2s}
+.ind-tab:hover{transform:translateY(-2px)}
+.ind-tab svg{width:44px;height:44px;flex:none;padding:9px;border-radius:12px;background:color-mix(in srgb,var(--ind-ink) 12%,transparent)}
+.ind-tab b{display:block;font-family:var(--f-head);font-size:17px;font-weight:900}
+.ind-tab small{display:block;font-size:12px;opacity:.75}
+.ind-tab[aria-selected="true"]{background:var(--ic);border-color:var(--ic);color:#14110F}
+.ind-tab[aria-selected="true"] svg{background:rgba(255,255,255,.5)}
+.ind-tab:focus-visible{outline:3px solid var(--ind-ink);outline-offset:3px}
+@media (max-width:980px){.ind-tabs{grid-template-columns:1fr 1fr;gap:8px}}
+@media (max-width:700px){.ind-tab{padding:10px 14px}.ind-tab svg{width:38px;height:38px;padding:7px}}
+.ind-stage{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start}
+.ind-left{display:grid;gap:16px;min-width:0}
+.ind-scene{border-radius:20px;overflow:hidden;background:var(--ic2);aspect-ratio:16/9;max-width:100%;position:relative;box-shadow:0 24px 48px -28px rgba(0,0,0,.7)}
+.ind-scene>img{width:100%;height:100%;display:block;object-fit:cover}
+.scene-cap{position:absolute;left:14px;bottom:14px;background:rgba(20,17,15,.8);color:#fff;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px}
+.ind-meta{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.meta-card{background:color-mix(in srgb,var(--ind-ink) 7%,transparent);border:1px solid color-mix(in srgb,var(--ind-ink) 16%,transparent);border-radius:14px;padding:16px 18px;display:grid;gap:10px;align-content:start;min-width:0}
+.meta-card h4{margin:0;font-size:12px;letter-spacing:.12em;color:var(--ic);font-family:var(--f-num);font-weight:700}
+.meta-card .goal{font-family:var(--f-head);font-weight:900;font-size:19px;line-height:1.5}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chips2 span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--ic) 20%,transparent);border:1px solid color-mix(in srgb,var(--ic) 55%,transparent)}
+.uses{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;font-weight:700}
+.uses li{display:grid;grid-template-columns:10px 1fr;gap:10px;line-height:1.6}
+.uses li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ic);margin-top:7px}
+@media (max-width:600px){.ind-meta{grid-template-columns:1fr}}
+.ind-phone{justify-self:center;width:min(300px,100%);background:#111;border-radius:40px;padding:11px;box-shadow:0 30px 60px -24px rgba(0,0,0,.7);display:flex}
+.ip-screen{flex:1;border-radius:30px;overflow:hidden;background:#8FAEBF;display:flex;flex-direction:column;min-height:540px;min-width:0}
+.ip-top{background:#26333B;color:#fff;font-size:13px;font-weight:700;padding:26px 14px 10px;display:flex;align-items:center;gap:8px}
+.ip-top i{width:24px;height:24px;border-radius:50%;background:var(--ic);display:block;transition:background-color .6s}
+.ip-chat{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ip-msg{max-width:86%;font-size:12.5px;line-height:1.55;padding:8px 11px;border-radius:15px;background:#fff;color:#15231B;animation:ipop .45s ease both}
+.ip-msg.me{align-self:flex-end;background:#8DE07A}
+.ip-msg small{display:block;font-size:10px;color:#56675C;font-weight:700}
+.ip-msg .card{margin-top:6px;border-radius:10px;padding:8px;text-align:center;font-weight:900;background:var(--ic2);color:#14110F;border:1.5px dashed var(--ic)}
+.ip-msg .btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ip-msg .btns span{font-size:11px;border:1.5px solid var(--ic);border-radius:999px;padding:2px 8px;font-weight:700;color:#14110F;background:#fff}
+.ip-rich{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#C9D3CD}
+.ip-rich div{background:#fff;color:#15231B;font-size:10.5px;font-weight:700;text-align:center;padding:10px 2px;display:grid;gap:3px;justify-items:center;animation:ipop .4s ease both}
+.ip-rich div:first-child{background:var(--ic);color:#14110F}
+.ip-rich svg{width:18px;height:18px}
+@media (max-width:900px){.ind-stage{grid-template-columns:1fr}}
+.ind-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0 0;list-style:none;padding:0}
+.ind-flow li{background:color-mix(in srgb,var(--ind-ink) 7%,transparent);border:1px solid color-mix(in srgb,var(--ind-ink) 16%,transparent);border-radius:14px;padding:18px;display:grid;gap:6px;align-content:start;position:relative;animation:rise .5s ease both;min-width:0}
+.ind-flow li:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:9px;height:9px;border-top:2.5px solid var(--ic);border-right:2.5px solid var(--ic);transform:translateY(-50%) rotate(45deg)}
+.ind-flow b{font-family:var(--f-num);font-size:12px;letter-spacing:.12em;color:var(--ic)}
+.ind-flow h3{font-size:17px;font-family:var(--f-head)}
+.ind-flow p{font-size:13.5px;line-height:1.7;opacity:.82}
+@media (max-width:860px){.ind-flow{grid-template-columns:1fr 1fr}.ind-flow li::after{display:none}}
+@media (max-width:480px){.ind-flow{grid-template-columns:1fr}}
+.swap{animation:fadeSwap .55s ease both}
+@keyframes fadeSwap{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+@keyframes ipop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ind,.ind-tab,.ip-top i{transition:none}.ip-msg,.ip-rich div,.ind-flow li,.swap{animation:none}}
+
+/* Reasons */
+.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.reason{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:28px;background:var(--surface);border-radius:var(--r);border:1px solid var(--line)}
+.reason .no{font-family:var(--f-num);font-size:40px;font-weight:800;color:var(--accent);line-height:1}
+.reason h3{font-size:20px;margin-bottom:6px}
+.reason p{color:var(--muted);font-size:15px}
+@media (max-width:760px){.reasons{grid-template-columns:1fr}}
+
+/* Cases */
+.cases{background:var(--surface)}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.case{border:1px solid var(--line);border-radius:var(--r);padding:26px;display:grid;gap:14px;align-content:start;background:var(--bg)}
+.case .tag{font-size:12px;font-weight:700;color:var(--accent)}
+.case h3{font-size:18px}
+.metric{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-block:1px dashed var(--line);padding-block:12px}
+.metric .from{font-family:var(--f-num);font-size:18px;color:var(--muted);text-decoration:line-through}
+.metric .to{font-family:var(--f-num);font-size:34px;font-weight:800;color:var(--accent);line-height:1}
+.metric .unit{font-size:13px;color:var(--muted)}
+.case blockquote{margin:0;font-size:14px;color:var(--muted);line-height:1.8}
+.case cite{font-style:normal;font-size:12px;color:var(--muted)}
+@media (max-width:900px){.case-grid{grid-template-columns:1fr}}
+
+/* Price */
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;display:flex;flex-direction:column;gap:16px;position:relative}
+.plan.rec{border:2px solid var(--accent)}
+.plan .badge{position:absolute;top:-13px;left:24px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.plan h3{font-size:20px}
+.plan .for-who{font-size:13px;color:var(--muted)}
+.price{font-family:var(--f-num);font-size:38px;font-weight:800;line-height:1}
+.price small{font-family:var(--f-body);font-size:14px;font-weight:500;color:var(--muted);margin-left:4px}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;flex:1}
+.plan li{display:flex;gap:8px}
+.plan li::before{content:"";flex:none;width:16px;height:16px;margin-top:5px;border-radius:50%;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230C9A57' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan .btn{width:100%;padding:13px}
+.price-note{margin-top:22px;font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:grid;gap:2px}
+.price-note b{color:var(--ink)}
+.pay{font-size:14px}
+.plan ul.inc{grid-template-columns:1fr 1fr;gap:6px 16px;flex:none}
+@media (max-width:560px){.plan ul.inc{grid-template-columns:1fr}}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.terms div{background:var(--accent-soft);border-radius:12px;padding:12px 10px;display:grid;gap:2px;text-align:center;align-content:start}
+.terms b{font-family:var(--f-num);font-size:30px;font-weight:800;color:var(--accent);line-height:1.1}
+.terms b small{font-family:var(--f-body);font-size:13px;margin-left:2px}
+.terms span{font-size:12px;color:var(--muted);line-height:1.5}
+.side-note{font-size:13px;color:color-mix(in srgb,var(--deep-ink) 80%,transparent);border-top:1px solid color-mix(in srgb,var(--deep-ink) 20%,transparent);padding-top:12px}
+
+/* Process */
+.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:0;list-style:none;margin:0;padding:0}
+.proc li{display:grid;gap:8px;padding:0 14px;position:relative;align-content:start;min-width:0}
+.proc .dot{width:52px;height:52px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);display:grid;place-items:center;font-family:var(--f-num);font-weight:800;font-size:18px;color:var(--accent);position:relative;z-index:1}
+.proc li:not(:last-child)::after{content:"";position:absolute;top:26px;left:66px;right:-14px;height:2px;background:var(--line)}
+.proc h3{font-size:16px}
+.proc p{font-size:13.5px;color:var(--muted);line-height:1.7}
+.proc small{font-size:12px;font-weight:700;color:var(--accent)}
+@media (max-width:860px){.proc{grid-template-columns:1fr;gap:22px}.proc li{grid-template-columns:52px 1fr;column-gap:16px;padding:0}.proc li>*:not(.dot){grid-column:2}.proc .dot{grid-row:span 3}.proc li:not(:last-child)::after{top:56px;bottom:-22px;left:25px;right:auto;width:2px;height:auto}}
+
+/* FAQ */
+.faq{background:var(--surface)}
+.faq .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:48px}
+.faq-list{display:grid;gap:12px;min-width:0}
+details{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;gap:12px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"Q";font-family:var(--f-num);font-weight:800;color:var(--accent);font-size:18px;line-height:1.5}
+summary::after{content:"+";margin-left:auto;font-family:var(--f-num);font-size:22px;line-height:1.2;color:var(--muted)}
+details[open] summary::after{content:"−"}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+details p{padding:0 0 18px 26px;color:var(--muted);font-size:15px}
+@media (max-width:860px){.faq .wrap{grid-template-columns:1fr;gap:0}}
+
+/* Final CTA */
+.final{background:var(--accent);color:var(--accent-ink)}
+.final .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.final h2{font-size:clamp(28px,4vw,42px);font-weight:900}
+.final .lead{margin-top:16px;opacity:.92}
+.final ul{margin:22px 0 28px;padding:0;list-style:none;display:grid;gap:8px;font-weight:700}
+.final ul li::before{content:"✓ "}
+.final .btn-line{background:var(--accent-ink);color:var(--accent);box-shadow:0 6px 0 color-mix(in srgb,var(--accent-ink) 60%,#000)}
+form{background:var(--surface);color:var(--ink);border-radius:var(--r);padding:28px;display:grid;gap:16px;min-width:0}
+form h3{font-size:18px}
+label{display:grid;gap:6px;font-size:14px;font-weight:700}
+label span.req{color:#C2410C;font-size:12px;margin-left:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.final form .btn-line{background:var(--accent);color:var(--accent-ink)}
+.thanks{display:grid;gap:14px;text-align:center}
+.thanks h3{font-size:20px}
+.thanks p{font-size:14px;line-height:1.8}
+.thanks .gift{background:var(--accent-soft);border-radius:12px;padding:14px;font-weight:700}
+.thanks small{font-size:12px;color:var(--muted)}
+.f-note{font-size:13px;color:var(--muted);margin-top:-6px}
+.sent a{color:inherit;font-weight:700}
+input,select,textarea{font:inherit;font-weight:400;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:96px;resize:vertical}
+form .btn{width:100%;box-shadow:none}
+.sent{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:14px}
+@media (max-width:860px){.final .wrap{grid-template-columns:1fr}}
+
+footer{padding-block:36px 110px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:center}
+.f-brand{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.f-logo img{display:block;height:84px;width:auto}
+.f-links{display:grid;gap:4px;text-align:right}
+@media (max-width:640px){.f-links{text-align:left}}
+
+/* Mobile sticky CTA */
+.mcta{display:none}
+@media (max-width:760px){
+  .mcta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .mcta .btn{flex:1;padding:13px 10px;font-size:15px;box-shadow:none}
+  section{padding-block:64px}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 36 18"><path d="M2 9h28M23 2l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-laurel" viewBox="0 0 50 140"><g fill="currentColor"><path d="M38 136 C14 100 12 50 34 6" fill="none" stroke="currentColor" stroke-width="2.5"/><ellipse cx="24" cy="122" rx="5" ry="11" transform="rotate(-35 24 122)"/><ellipse cx="17" cy="102" rx="5" ry="11" transform="rotate(-22 17 102)"/><ellipse cx="13" cy="80" rx="5" ry="11" transform="rotate(-8 13 80)"/><ellipse cx="13" cy="58" rx="5" ry="11" transform="rotate(6 13 58)"/><ellipse cx="16" cy="37" rx="5" ry="10" transform="rotate(18 16 37)"/><ellipse cx="24" cy="18" rx="4.5" ry="9" transform="rotate(30 24 18)"/><ellipse cx="35" cy="110" rx="4.5" ry="10" transform="rotate(38 35 110)"/><ellipse cx="29" cy="88" rx="4.5" ry="10" transform="rotate(28 29 88)"/><ellipse cx="27" cy="66" rx="4.5" ry="10" transform="rotate(18 27 66)"/><ellipse cx="28" cy="45" rx="4" ry="9" transform="rotate(10 28 45)"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.8-3.4 7.9-5.9C21.3 14.4 22 12.8 22 11c0-4.4-4.5-8-10-8z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 14.5l2 2 4-4"/></g></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="5" rx="2"/><rect x="3" y="16" width="8" height="5" rx="2"/><path d="M11 6.5h3.5a2 2 0 0 1 2 2V10M13 12.5H9.5a2 2 0 0 0-2 2V16"/></g></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4.5A1.5 1.5 0 0 1 4.5 3H12l9 9-9 9z"/><circle cx="8" cy="8" r="1.6"/></g></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M7.5 15l4-4 3 3 5-6"/></g></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="NURTEXIA トップへ"><img class="lg-light" src="images/nurtexia-logo.png" alt="NURTEXIA" width="600" height="355"><img class="lg-dark" src="images/nurtexia-logo-dark.png" alt="NURTEXIA" width="600" height="355"></a>
+    <nav class="nav" aria-label="ページ内メニュー">
+      <a href="#service">できること</a><a href="#industry">業種別の活用例</a><a href="#case">導入事例</a><a href="#price">料金</a><a href="#faq">よくある質問</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="pill pill-line" href="https://lin.ee/5Yg4pq3" target="_blank" rel="noopener"><span>今すぐLINEで<br>無料相談</span><svg><use href="#i-chev"/></svg></a>
+      <a class="pill pill-mail" href="#form"><span>フォームで<br>無料相談</span><svg><use href="#i-chev"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="band"><span class="band-in">支援実績<b>15</b>アカウント</span><small>※2026年11月時点</small></div>
+      <p class="hero-sub">店舗ビジネス・コーチ・講師・士業のための<br>オーダーメイド公式LINE設計</p>
+      <h1 class="hero-h">顧客単価を、<br>2倍にする<span class="dot">。</span></h1>
+      <div class="tool-badges"><span>LINE公式アカウント構築</span><span>運用体制づくり</span><span>半年間の伴走</span></div>
+      <p class="hero-body"><mark>オーダーメイド設計</mark>で導線をつくり、<br><mark>運用体制</mark>まで御社に合わせて構築。<br>半年間の伴走で<mark>予約数・面談数</mark>を伸ばし、<br>“<mark>顧客単価</mark>”そのものを引き上げます。</p>
+      <div class="hero-cta">
+        <a class="btn btn-line" href="https://lin.ee/5Yg4pq3" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>LINEで無料相談する</a>
+        <a class="btn btn-ghost" href="#price">料金を見る</a>
+      </div>
+      <p class="hero-note">相談・お見積りは無料です。オンラインで全国対応しています。</p>
+    </div>
+
+    <div class="phone" aria-label="公式LINEのトーク画面の例">
+      <div class="screen">
+        <div class="chat-top"><i></i>Hair Salon 〇〇</div>
+        <div class="chat">
+          <div class="msg">友だち追加ありがとうございます！<br>ご希望のメニューを選んでください。
+            <div class="chips" style="margin-top:6px"><span>カット</span><span>カラー</span><span>はじめての方</span></div></div>
+          <div class="msg me">はじめての方</div>
+          <div class="msg">ご来店ありがとうございます。初回限定のクーポンをお送りします。
+            <div class="coupon">初回カット 20%OFF</div></div>
+          <div class="msg">明日 14:00 のご予約リマインドです。お気をつけてお越しください。<small>前日18:00 自動配信</small></div>
+        </div>
+        <div class="rich" aria-hidden="true"><div>予約する</div><div>メニュー</div><div>クーポン</div><div>スタイル集</div><div>アクセス</div><div>お問合せ</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="awards" aria-label="支援実績">
+  <div class="wrap">
+    <div class="aw-lead">
+      <svg class="laurel" aria-hidden="true"><use href="#i-laurel"/></svg>
+      <p>一人ひとりに合わせた設計で<br>公式LINEの成果を<span class="aw-big">数字で証明</span></p>
+    </div>
+    <div class="medals-row">
+      <svg class="laurel" aria-hidden="true"><use href="#i-laurel"/></svg>
+      <div class="medals">
+        <div class="medal"><div class="medal-in"><span class="m-top">公式LINEの<br>支援実績</span><b>15</b><span class="m-unit">アカウント</span></div><span class="ribbon">公式LINE支援</span></div>
+        <div class="medal"><div class="medal-in"><span class="m-top">支援事例で<br>予約数が</span><b>2<small>倍</small></b><span class="m-unit">店舗ビジネス</span></div><span class="ribbon">公式LINE支援</span></div>
+        <div class="medal"><div class="medal-in"><span class="m-top">支援事例で<br>面談数が</span><b>5<small>倍</small></b><span class="m-unit">コーチ・講師</span></div><span class="ribbon">公式LINE支援</span></div>
+      </div>
+      <svg class="laurel r" aria-hidden="true"><use href="#i-laurel"/></svg>
+    </div>
+    <p class="aw-note">※支援実績は2026年11月時点。予約数・面談数は支援事例の一例であり、成果を保証するものではありません。</p>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="wants" aria-labelledby="wants-h">
+  <div class="wrap">
+    <h2 class="slash-head" id="wants-h"><i class="sl l" aria-hidden="true"></i><span>こんなことがしたい<br>店舗オーナー・先生・士業の皆さま！</span><i class="sl r" aria-hidden="true"></i></h2>
+    <div class="wants-grid">
+      <div class="w-col l">
+        <p class="want">お客様からの<em>予約・日程変更</em>を<br><em>LINEで自動完結</em>したい</p>
+        <p class="want">来店・面談の<em>リマインド連絡</em>を<br>自動化したい</p>
+        <p class="want">面談前の<em>ヒアリング</em>を<br><em>アンケートで済ませたい</em></p>
+      </div>
+      <div class="hub" aria-hidden="true"><svg><use href="#i-chat"/></svg><b>公式LINEで<br>まとめて実現</b></div>
+      <div class="w-col r">
+        <p class="want">見込み客の<em>悩みに合わせた</em><br><em>商品提案</em>を自動化したい</p>
+        <p class="want"><em>上位メニュー・継続コース</em>を<br>自然におすすめしたい</p>
+        <p class="want"><em>リピートと紹介</em>が<br>生まれる仕組みをつくりたい</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMPATHY -->
+<section class="empathy" aria-labelledby="emp-h">
+  <h2 class="band-head" id="emp-h">公式LINEを“設計”すれば<br>そのすべてが実現できます！</h2>
+  <div class="wrap emp-grid">
+    <div class="notif" role="img" aria-label="電話・DM・メールの対応に追われている通知のイメージ">
+      <div class="nt"><span class="nt-app">電話</span><b>不在着信 3件</b><small>10:42</small></div>
+      <div class="nt"><span class="nt-app">DM</span><b>来週の予約って変更できますか？</b><small>11:05</small></div>
+      <div class="nt"><span class="nt-app">メール</span><b>先日の面談の件で確認です</b><small>11:30</small></div>
+      <div class="nt"><span class="nt-app">LINE</span><b>未読メッセージ 12件</b><small>12:14</small></div>
+      <span class="nt-badge">対応待ち 16件</span>
+    </div>
+    <div class="emp-text">
+      <p class="emp-lines">本業に集中したいのに、<br>予約の電話やDMの返信に追われて<br>ミスや取りこぼしが起きたり…<br>単価の低い対応ばかりに時間を取られたり…</p>
+      <p class="marker-text"><span>その時間と手間を省いて、もっと</span><br><span>顧客単価を上げる仕組みづくりをしませんか？</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- WORRIES -->
+<section class="worries" aria-labelledby="wor-h">
+  <h2 class="band-head" id="wor-h">だから公式LINEを活用したい！<br>でも…こんなお悩みありませんか？</h2>
+  <div class="wrap wor-grid">
+    <ul class="checks">
+      <li>本業が忙しく、機能を覚えたり設定したりする時間がない</li>
+      <li>LINEを任せられる担当者がいない</li>
+      <li>やりたいことはあるけれど、何をどう設定すればいいか分からない</li>
+      <li>公式LINEとLステップなどの拡張ツールの違いが分からない</li>
+      <li>作ったけれど、売上や単価アップにつながっていない</li>
+      <li>ITが苦手で、自分で運用し続ける自信がない</li>
+    </ul>
+    <div class="qmarks" aria-hidden="true"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></div>
+  </div>
+  <div class="wrap"><p class="pain-answer">そのお悩み、<span>あなた専用のLINE設計</span>で<br>すべて解決できます。</p></div>
+</section>
+
+<!-- SERVICE (rich menu) -->
+<section id="service" class="feat">
+  <div class="wrap">
+    <h2 class="feat-title">公式LINEの導入で<em>実現できること</em></h2>
+    <p class="feat-intro">必要な機能をお客様のビジネスに合わせて組み合わせ、ひとつの仕組みとして設計・構築します。※一部の機能はLステップ等の拡張ツールを使用します。</p>
+    <div class="feats">
+
+      <article class="fcard">
+        <h3><span class="fno">01</span>自動配信で、成果につながるアプローチ</h3>
+        <p>友だち追加の経路やアンケートの回答に合わせて、配信内容を自動で出し分けます。決めた順番で届く「ステップ配信」と、条件で絞る「セグメント配信」を組み合わせ、手作業なしで一人ひとりに合った案内ができます。</p>
+        <div class="fig scroll">
+          <div class="seg">
+            <span class="hd">友だち追加の経路</span><span></span><span class="hd top">経路・回答内容で自動で出し分け</span>
+            <span></span><span></span><span class="hd">1日目</span><span class="hd">3日目</span>
+            <span class="src"><i>IG</i>Instagramから</span>
+            <span class="greet">ご挨拶</span>
+            <span class="arw">初回限定クーポン</span><span class="arw alt">人気メニューの紹介</span>
+            <span class="src"><i>QR</i>店頭QRコードから</span>
+            <span class="arw">ご来店のお礼</span><span class="arw alt">次回予約のご案内</span>
+            <span class="src"><i>紹</i>ご紹介から</span>
+            <span class="arw">紹介特典のお届け</span><span class="arw alt">上位メニューのご提案</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="fcard">
+        <h3><span class="fno">02</span>顧客管理も自動でラクに</h3>
+        <p>来店回数、購入したメニュー、アンケートの回答、配信への反応などが、お客様ごとに自動で記録されます。誰に何をすすめるべきかが分かるので、上位メニューの提案や単価アップにつなげられます。</p>
+        <div class="fig crm-wrap">
+          <div class="crm" role="img" aria-label="顧客管理画面の例">
+            <div class="crm-head"><span class="ava">花</span><b>山田 花子 様</b><span class="crm-tag">リピーター</span></div>
+            <div class="crm-tabs"><span class="on">基本情報</span><span>配信履歴</span><span>タグ</span><span>回答フォーム</span></div>
+            <dl class="crm-rows">
+              <div><dt>流入経路</dt><dd>Instagram</dd></div>
+              <div class="hl"><dt>来店回数</dt><dd>5回（最終来店 10/28）</dd></div>
+              <div class="hl"><dt>購入メニュー</dt><dd>カット＋カラー／トリートメント</dd></div>
+              <div><dt>アンケート</dt><dd>髪のダメージが気になる</dd></div>
+              <div><dt>タグ</dt><dd><span class="t">カラー希望</span><span class="t">紹介あり</span></dd></div>
+            </dl>
+          </div>
+          <ul class="points">
+            <li><span><b>流入経路</b>が分かるので、集客の改善に使える</span></li>
+            <li><span><b>来店・購入履歴</b>から、提案のタイミングが分かる</span></li>
+            <li><span><b>タグと回答</b>で分類し、セグメント配信に活用できる</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="fcard">
+        <h3><span class="fno">03</span>予約管理とリマインド配信で、新規もリピートも逃さない</h3>
+        <p>予約の受付から前日のリマインド、来店後のお礼と次回のご案内まで自動で送ります。無断キャンセルを防ぎ、2回目以降の来店や継続につなげます。</p>
+        <div class="fig">
+          <div class="remind">
+            <div class="rm-step"><h4>予約時</h4><p class="rm-msg">ご予約を受け付けました。<br>〇月〇日 14:00<br>カット＋カラー</p></div>
+            <svg class="rm-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <div class="rm-step"><h4>前日</h4><p class="rm-msg">〇〇様<br>明日14:00のご来店を<br>お待ちしております。</p></div>
+            <svg class="rm-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <div class="rm-step"><h4>来店後</h4><p class="rm-msg">本日はありがとうございました。<br>次回のおすすめは<br>〇月ごろです。</p></div>
+            <div class="rm-bracket" aria-hidden="true"></div>
+            <p class="rm-result">無断キャンセル防止＆リピートに！！</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="fcard">
+        <h3><span class="fno">04</span>自動応答で、24時間いつでも対応</h3>
+        <p>よくある質問への回答や、料金・メニューの案内を自動で返します。営業時間外や施術中でも見込み客を逃さず、そのまま予約や面談の申込みまで案内できます。</p>
+        <div class="fig bot">
+          <div class="bot-chat" role="img" aria-label="深夜の問い合わせに自動で回答するトーク画面の例">
+            <span class="bot-time">深夜 2:14</span>
+            <p class="b-msg me">カラーの料金を知りたいです</p>
+            <div class="b-msg"><small>自動応答</small>ご希望のメニューを選んでください。<div class="b-btns"><span>カラー</span><span>カット＋カラー</span><span>トリートメント</span></div></div>
+            <p class="b-msg me">カット＋カラー</p>
+            <div class="b-msg"><small>自動応答</small>カット＋カラーは 9,900円〜です。そのまま空き状況の確認とご予約ができます。<div class="b-btns"><span>空きを見て予約する</span></div></div>
+          </div>
+          <ul class="points">
+            <li><span><b>24時間365日</b>、営業時間外も自動で回答</span></li>
+            <li><span><b>よくある質問</b>への対応時間を削減</span></li>
+            <li><span>回答からそのまま<b>予約・面談申込み</b>へ案内</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="fcard">
+        <h3><span class="fno">05</span>お客様に合わせたリッチメニューで、クリック率アップ</h3>
+        <p>新規のお客様、検討中の方、リピーターなど、相手に合わせてトーク画面下のメニューを切り替えられます。その人に必要な情報だけを見せるので、予約や購入につながりやすくなります。</p>
+        <div class="fig rms">
+          <div class="rm-col">
+            <div class="rm-who"><i>新</i>新規のお客様</div>
+            <div class="rm-phone"><div class="rm-screen"><div class="rm-talk"></div><div class="rm-grid"><div class="bn">初回限定 20%OFF</div><div>メニュー</div><div>スタイル集</div><div>アクセス</div></div><div class="rm-bar">メニュー ▾</div></div></div>
+          </div>
+          <div class="rm-col">
+            <div class="rm-who"><i>検</i>検討中の方</div>
+            <div class="rm-phone"><div class="rm-screen"><div class="rm-talk"></div><div class="rm-grid"><div class="bn g">無料体験・相談受付中</div><div>お客様の声</div><div>よくある質問</div><div>料金</div></div><div class="rm-bar">メニュー ▾</div></div></div>
+          </div>
+          <div class="rm-col">
+            <div class="rm-who"><i>常</i>リピーター</div>
+            <div class="rm-phone"><div class="rm-screen"><div class="rm-talk"></div><div class="rm-grid six"><div>次回予約</div><div>会員特典</div><div class="hot">上位メニュー</div><div>コラム</div><div class="hot">紹介特典</div><div>お問合せ</div></div><div class="rm-bar">メニュー ▾</div></div></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="sumup">
+      <p class="so">つまり・・・</p>
+      <p class="sum-main">公式LINEを設計・構築すれば、<br>ビジネスを<em class="o">効率化</em>しながら<br><em class="o">自動</em>で<u>顧客単価アップにつなげる</u><br><u>ことができる</u>のです</p>
+      <a class="btn btn-line" href="https://lin.ee/5Yg4pq3" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>自社に合う使い方を相談する</a>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRY -->
+<section id="industry" class="ind" data-ind="salon">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Use case</span><h2>業種別の活用例</h2><p>業種を選ぶと、公式LINEの使い方が切り替わります。配信の内容とタイミングは、業種やお客様の状況に合わせて設計します。</p></div>
+    <div class="ind-tabs" role="tablist" aria-label="業種を選ぶ">
+      <button class="ind-tab" role="tab" id="tab-salon" data-k="salon" aria-selected="true" tabindex="0" aria-controls="ind-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2L20 20M8.2 15.8L20 4"/></g></svg><span><b>美容サロン</b><small>美容室・エステ・ネイルなど</small></span></button>
+      <button class="ind-tab" role="tab" id="tab-food" data-k="food" aria-selected="false" tabindex="-1" aria-controls="ind-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/></g></svg><span><b>飲食店</b><small>居酒屋・ラーメン・カフェなど</small></span></button>
+      <button class="ind-tab" role="tab" id="tab-shigyo" data-k="shigyo" aria-selected="false" tabindex="-1" aria-controls="ind-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></g></svg><span><b>保険・士業</b><small>保険代理店・税理士・社労士など</small></span></button>
+      <button class="ind-tab" role="tab" id="tab-estate" data-k="estate" aria-selected="false" tabindex="-1" aria-controls="ind-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></g></svg><span><b>不動産</b><small>売買仲介・賃貸・住宅など</small></span></button>
+    </div>
+    <div id="ind-panel" role="tabpanel" aria-labelledby="tab-salon">
+      <div class="ind-stage">
+        <div class="ind-left">
+          <div class="ind-scene" id="indScene"></div>
+          <div class="ind-meta">
+            <div class="meta-card"><h4>GOAL</h4><p class="goal" id="indGoal"></p><div class="chips2" id="indChips"></div></div>
+            <div class="meta-card"><h4>LINEで自動化できること</h4><ul class="uses" id="indUses"></ul></div>
+          </div>
+        </div>
+        <div class="ind-phone" aria-label="公式LINEのトーク画面の例"><div class="ip-screen"><div class="ip-top"><i></i><span id="indName"></span></div><div class="ip-chat" id="indChat"></div><div class="ip-rich" id="indRich" aria-hidden="true"></div></div></div>
+      </div>
+      <ol class="ind-flow" id="indFlow"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section id="reason">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Reason</span><h2>選ばれる3つの理由</h2><p>同じ業種でも、お客様も強みも違います。だから、すべてを一人ひとりに合わせてつくります。</p></div>
+    <div class="reasons">
+      <div class="reason"><span class="no">01</span><div><h3>あなた専用のLINE設計</h3><p>テンプレートの流用はしません。顧客層・商品・単価アップにつながる商品の流れを分析し、友だち追加から購入・リピートまでの導線をゼロから設計します。</p></div></div>
+      <div class="reason"><span class="no">02</span><div><h3>運用体制もカスタマイズ</h3><p>「全部任せたい」「スタッフで回したい」など、人数やITへの慣れに合わせて、無理なく続けられる運用の形をつくります。</p></div></div>
+      <div class="reason"><span class="no">03</span><div><h3>ゴールも一緒に決める</h3><p>予約数、面談数、顧客単価など、支援後に達成したい結果をお客様ごとに設定。半年間、その数字に向けて伴走します。</p></div></div>
+      <div class="reason"><span class="no">+</span><div><h3>料金は1プランだけ</h3><p>500,000円（税別）で、6カ月の構築・運用・自走化支援と2年間のチャットサポート。自走後の運用委託費は0円です（システム利用料は別途）。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="case" class="cases">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Case study</span><h2>支援事例</h2><p>これまで15アカウントの公式LINEを支援してきました。代表的な成果をご紹介します。</p></div>
+    <div class="case-grid two">
+      <article class="case">
+        <span class="tag">店舗ビジネス <span class="tmp">業種・声は仮</span></span>
+        <h3>LINE予約の導線を整え、予約数が2倍に</h3>
+        <div class="metric"><span class="unit">予約数</span><span class="to">2倍</span></div>
+        <blockquote>「電話やDMで受けていた予約がLINEに集まり、来店後のフォローも自動で届くようになりました。」</blockquote>
+        <cite>オーナー様</cite>
+      </article>
+      <article class="case">
+        <span class="tag">コーチ・講師 <span class="tmp">業種・声は仮</span></span>
+        <h3>ステップ配信と診断で、面談数が5倍に</h3>
+        <div class="metric"><span class="unit">面談数</span><span class="to">5倍</span></div>
+        <blockquote>「友だち追加から面談申込みまでの流れができ、自分が動かなくても面談が入るようになりました。」</blockquote>
+        <cite>代表様</cite>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section id="price">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Price</span><h2>料金</h2><p>料金プランは1つだけです。6カ月で公式LINEの仕組みをつくり、御社で運用できる状態にしてお渡しします。その後2年間はチャットでサポートします。</p></div>
+    <div class="one-plan">
+      <div class="plan rec">
+        <span class="badge">構築・運用・自走化支援</span>
+        <h3>公式LINE 顧客教育の仕組みづくり</h3>
+        <p class="for-who">店舗ビジネス・スクール・士業・BtoBの方に</p>
+        <p class="price">500,000<small>円（税別）</small></p>
+        <p class="monthly">税込 550,000円 ／ 5年使えば月あたり約8,333円相当（税別）</p>
+        <p class="pay">お支払いは一括のほか、月額払い・分割払いもご相談いただけます。</p>
+        <ul class="inc"><li>現状分析・課題の抽出</li><li>マーケティング戦略設計</li><li>公式LINE・UTAGEの構築</li><li>リッチメニュー制作</li><li>顧客情報の管理・分類</li><li>ステップ配信の設計</li><li>顧客教育コンテンツの設計</li><li>アンケート・フォーム構築</li><li>予約導線の構築</li><li>リピート施策・紹介施策</li><li>顧客フォローの自動化</li><li>反応率・予約率などの分析</li><li>運用改善</li><li>経営者・従業員の操作研修</li><li>自社運用への移行支援</li></ul>
+        <div class="terms"><div><b>6<small>カ月</small></b><span>構築・運用・自走化支援</span></div><div><b>2<small>年間</small></b><span>チャットサポート</span></div><div><b>0<small>円</small></b><span>自走後の運用委託費</span></div></div>
+        <a class="btn btn-line" href="https://lin.ee/5Yg4pq3" target="_blank" rel="noopener">このプランについて相談する</a>
+      </div>
+      <div class="plan-side">
+        <h3>6カ月の進め方</h3>
+        <ol>
+          <li><b>1カ月目</b><span><strong>現状分析・戦略設計</strong>顧客分析・課題の抽出・導線の設計</span></li>
+          <li><b>2カ月目</b><span><strong>システム構築</strong>公式LINE・UTAGE・顧客管理の構築</span></li>
+          <li><b>3カ月目</b><span><strong>顧客教育の仕組み構築</strong>ステップ配信・リピート施策の構築</span></li>
+          <li><b>4カ月目</b><span><strong>運用開始・改善</strong>データを見ながら一緒に改善</span></li>
+          <li><b>5カ月目</b><span><strong>運用研修</strong>経営者・従業員への操作研修</span></li>
+          <li><b>6カ月目</b><span><strong>自社運用へ移行</strong>移行と最終改善</span></li>
+          <li><b>その後</b><span><strong>2年間のチャットサポート</strong>運用で困ったときもご相談いただけます</span></li>
+        </ol>
+        <p class="side-note">運用の担い手が、少しずつ御社へ移っていきます。</p>
+      </div>
+    </div>
+    <div class="price-note">
+      <p><b>別途かかる費用</b></p>
+      <p>・システム利用料（お客様負担）：公式LINE 無料プランあり／UTAGE 月21,670円（税込）目安</p>
+      <p>・追加構築・運用代行をご依頼の場合は、別途お見積りします</p>
+      <p>※月あたりの金額は、50万円（税別）を60カ月で割った目安です。実際の毎月のお支払額ではありません。具体的な制作範囲は事業内容に応じてご提案します。</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="flow" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Flow</span><h2>ご相談から配信開始までの流れ</h2></div>
+    <ol class="proc">
+      <li><span class="dot">1</span><h3>LINEで無料相談</h3><p>友だち追加して、業種とお悩みを送ってください。</p><small>当日〜翌営業日に返信</small></li>
+      <li><span class="dot">2</span><h3>オンライン面談</h3><p>現状とゴールをお聞きし、使い方をご提案します。</p><small>30〜60分</small></li>
+      <li><span class="dot">3</span><h3>導線設計・お見積り</h3><p>導線図と作業範囲、お見積りを提示します。</p><small>ここまで無料</small></li>
+      <li><span class="dot">4</span><h3>構築</h3><p>メッセージ・リッチメニュー・予約などを構築します。</p><small>6カ月の支援期間</small></li>
+      <li><span class="dot">5</span><h3>ゴール達成・自走</h3><p>結果を振り返り、支援後も回る形でお渡しします。</p><small>その後2年間チャットサポート</small></li>
+    </ol>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">FAQ</span><h2>よくある質問</h2><p>ほかにも気になることがあれば、LINEでお気軽にご質問ください。</p></div>
+    <div class="faq-list">
+      <details><summary>公式LINEをまだ持っていなくても大丈夫ですか？</summary><p>はい。アカウントの開設から代行しますので、何も準備がない状態でご相談ください。</p></details>
+      <details><summary>すでに運用中のアカウントの改善もお願いできますか？</summary><p>可能です。現在の配信内容と数字を拝見し、改善点を洗い出すところから始めます。友だちはそのまま引き継げます。</p></details>
+      <details><summary>Lステップやエルメなどのツールは必要ですか？</summary><p>目的によります。予約や簡単なクーポン配信なら公式LINEだけで十分なことも多いです。必要な場合のみご提案します。</p></details>
+      <details><summary>パソコンが苦手でも運用できますか？</summary><p>運用体制はお客様に合わせて設計します。すべてお任せいただく形も、ご自身やスタッフの方がスマホで回せる形も可能です。</p></details>
+      <details><summary>契約期間や解約の条件を教えてください。</summary><p>支援期間は6カ月間で、その後2年間のチャットサポートがつきます。料金は500,000円（税別）／550,000円（税込）です。一括のほか月額払い・分割払いもご相談いただけます。</p></details>
+      <details><summary>遠方ですが依頼できますか？</summary><p>オンライン面談とLINE・チャットでのやり取りで、全国どこからでもご依頼いただけます。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="contact" class="final">
+  <div class="wrap">
+    <div>
+      <h2>まずは、LINEで<br>気軽にご相談ください。</h2>
+      <p class="lead">「うちの業種だと何ができる？」という段階でも大丈夫です。無理な営業はいたしません。</p>
+      <ul><li>相談・お見積りは無料</li><li>業種別の導線サンプルをプレゼント</li><li>オンラインで全国対応</li></ul>
+      <a class="btn btn-line" href="https://lin.ee/5Yg4pq3" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>LINEで無料相談する</a>
+    </div>
+    <form id="form" novalidate>
+      <h3>フォームでのご相談はこちら</h3>
+      <p class="f-note">送信後、ご入力のメールアドレスに受付完了メールが届きます。続けてLINEからもご相談いただけます。</p>
+      <label for="f-name">お名前<span class="req">必須</span><input id="f-name" name="name" required autocomplete="name" placeholder="山田 花子"></label>
+      <label for="f-biz">業種<span class="req">必須</span>
+        <select id="f-biz" name="biz" required><option value="">選択してください</option><option>店舗ビジネス（美容・飲食・整体など）</option><option>コーチ・講師・コンサル</option><option>士業</option><option>その他</option></select></label>
+      <label for="f-mail">メールアドレス<span class="req">必須</span><input id="f-mail" name="mail" type="email" required autocomplete="email" placeholder="example@mail.com"></label>
+      <label for="f-msg">ご相談内容<textarea id="f-msg" name="msg" placeholder="例）予約をLINEで受けられるようにしたい"></textarea></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-line" type="submit">無料で相談する</button>
+      <p class="sent" id="sent" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><div class="f-brand"><span class="f-logo"><img class="lg-light" src="images/nurtexia-logo.png" alt="NURTEXIA" width="600" height="355"><img class="lg-dark" src="images/nurtexia-logo-dark.png" alt="NURTEXIA" width="600" height="355"></span><span>公式LINEマーケティング・顧客教育・自社運用支援</span></div><div class="f-links"><span>運営会社：NURTEXIA</span><span>プライバシーポリシー ｜ 特定商取引法に基づく表記</span><span>© NURTEXIA</span></div></div>
+</footer>
+
+<div class="mcta"><a class="btn btn-line" href="https://lin.ee/5Yg4pq3" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>LINEで無料相談</a><a class="btn btn-ghost" href="#price">料金</a></div>
+
+<script>
+const IND={
+ salon:{img:'images/ind-salon.jpg',alt:'美容室でヘアセットを受ける女性のお客様',name:'Salon 〇〇',cap:'施術後のフォローを自動で',goal:'施術後のフォローで、リピートと紹介を増やす',chips:['美容室','エステ','ネイル','まつげ','整体'],
+  uses:['施術後のアフターケア','次回来店時期の案内','関連メニューの紹介','紹介キャンペーン'],
+  chat:[['bot','ご来店ありがとうございました。本日のホームケアのポイントをお送りします。',{small:'来店当日・自動配信'}],['bot','その後、お肌の調子はいかがですか？気になることを1つ選んでください。',{btns:['乾燥','毛穴','くすみ']}],['me','乾燥'],['bot','前回から約1カ月です。次回のご予約はこちらから。',{card:'予約する'}]],
+  rich:[['予約する','i-cal'],['メニュー','i-quiz'],['クーポン','i-tag'],['ホームケア','i-steps'],['会員証','i-chart'],['紹介特典','i-chat']],
+  flow:[['来店当日','ご来店のお礼と、ホームケアのポイントをお届け'],['2週間後','状態の確認と、お悩みアンケートで顧客情報を分類'],['回答に応じて','お悩みに合ったケア・関連メニューをご紹介'],['1カ月後〜','次回来店の案内。3回目の来店後は紹介特典もご案内']]},
+ food:{img:'images/ind-food.jpg',alt:'カウンターと厨房のある飲食店の店内',name:'食事処 〇〇',cap:'一度きりで終わらせない',goal:'一度来たお客様を、常連さんに',chips:['居酒屋','ラーメン店','カフェ','焼肉','和食・定食'],
+  uses:['来店後のお礼','季節限定メニューの案内','誕生日特典','再来店のきっかけづくり'],
+  chat:[['bot','ご来店ありがとうございました！次回使えるサービス券です。',{card:'次回 1ドリンクサービス'}],['bot','今月から秋の限定メニューが始まりました。',{btns:['メニューを見る','席を予約']}],['me','席を予約'],['bot','お誕生日おめでとうございます！今月使える特典をお送りします。',{card:'デザート1品プレゼント',small:'誕生月・自動配信'}]],
+  rich:[['席を予約','i-cal'],['メニュー','i-quiz'],['クーポン','i-tag'],['テイクアウト','i-steps'],['ポイント','i-chart'],['アクセス','i-bell']],
+  flow:[['友だち追加','お会計時やテーブルのPOPから。追加特典で登録を促す'],['来店後のお礼','ご来店の翌日に、お礼と次回のサービス券をお届け'],['季節・限定メニュー','新メニューやイベントを、来店間隔に合わせてご案内'],['誕生日・再来店','誕生日特典や、しばらく来店のない方へのきっかけづくり']]},
+ shigyo:{img:'images/ind-shigyo.jpg',alt:'オフィスで相談を受ける専門家',name:'〇〇事務所',cap:'契約後も、つながりを途切れさせない',goal:'定期的な接点で、相談と紹介を生む',chips:['保険代理店','税理士','社労士','行政書士','FP'],
+  uses:['定期的な情報提供','契約後のフォロー','節目ごとの相談案内','面談予約・紹介の促進'],
+  chat:[['bot','面談ありがとうございました。本日の資料をお送りします。',{card:'面談資料（PDF）'}],['bot','決算の時期が近づいてきました。今年の準備状況はいかがですか？',{btns:['これから','準備中','相談したい']}],['me','相談したい'],['bot','ご都合のよい日時をお選びください。',{btns:['個別相談を予約']}]],
+  rich:[['相談予約','i-cal'],['サービス','i-steps'],['お役立ち情報','i-quiz'],['よくある質問','i-chat'],['料金','i-tag'],['お問合せ','i-bell']],
+  flow:[['友だち追加','ホームページ・名刺・セミナーから'],['定期的な情報提供','制度の変更やお役立ち情報を届けて、接点を保つ'],['節目ごとの相談案内','更新時期・決算期・ライフイベントに合わせてご案内'],['面談予約・紹介','契約後のフォローから、ご紹介のお願いまで']]},
+ estate:{img:'images/ind-estate.jpg',alt:'瓦屋根と門のある日本の住宅',name:'〇〇不動産',cap:'検討期間が長いお客様も逃さない',goal:'検討中のお客様を、成約まで育てる',chips:['売買仲介','賃貸','注文住宅','リフォーム'],
+  uses:['見込み客の条件管理','検討状況に合わせた配信','面談予約','購入後フォロー・紹介'],
+  chat:[['bot','ご希望の条件を教えてください。',{btns:['購入','賃貸','売却']}],['me','購入'],['bot','ご希望の条件に合う新着物件が出ました。',{card:'3LDK・駅徒歩8分（新着）'}],['bot','見学・ご相談のご予約はこちらから。',{btns:['見学を予約','相談する']}]],
+  rich:[['物件を探す','i-quiz'],['条件登録','i-tag'],['見学予約','i-cal'],['住まいのコラム','i-steps'],['売却相談','i-chart'],['お問合せ','i-chat']],
+  flow:[['友だち追加','ポータルサイト・来店・現地看板から'],['条件の登録','アンケートで希望エリア・予算・時期を把握'],['検討状況に合わせた配信','新着物件や資金計画の情報を自動でお届け'],['面談予約・購入後フォロー','見学・面談の予約から、入居後のフォローと紹介まで']]}
+};
+const $=id=>document.getElementById(id);
+const indSec=$('industry'),indTabs=[...document.querySelectorAll('.ind-tab')];
+function renderInd(k){
+  const d=IND[k];
+  indSec.dataset.ind=k;
+  $('ind-panel').setAttribute('aria-labelledby','tab-'+k);
+  const sc=$('indScene');
+  sc.innerHTML=`<img src="${d.img}" alt="${d.alt}" width="960" height="540"><span class="scene-cap">${d.cap}</span>`;
+  sc.classList.remove('swap');void sc.offsetWidth;sc.classList.add('swap');
+  $('indGoal').textContent=d.goal;
+  $('indChips').innerHTML=d.chips.map(c=>`<span>${c}</span>`).join('');
+  $('indUses').innerHTML=d.uses.map(u=>`<li>${u}</li>`).join('');
+  $('indName').textContent=d.name;
+  $('indChat').innerHTML=d.chat.map((m,i)=>{const x=m[2]||{};return `<div class="ip-msg${m[0]==='me'?' me':''}" style="animation-delay:${i*.45}s">${m[1]}${x.card?`<div class="card">${x.card}</div>`:''}${x.btns?`<div class="btns">${x.btns.map(b=>`<span>${b}</span>`).join('')}</div>`:''}${x.small?`<small>${x.small}</small>`:''}</div>`}).join('');
+  $('indRich').innerHTML=d.rich.map((r,i)=>`<div style="animation-delay:${.1+i*.06}s"><svg><use href="#${r[1]}"/></svg>${r[0]}</div>`).join('');
+  $('indFlow').innerHTML=d.flow.map((s,i)=>`<li style="animation-delay:${.15+i*.1}s"><b>STEP ${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
+}
+function selectInd(t,focus){
+  indTabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});
+  if(focus)t.focus();
+  renderInd(t.dataset.k);
+}
+indTabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>selectInd(t));
+  t.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    e.preventDefault();
+    const n=indTabs[(i+(e.key==='ArrowRight'?1:indTabs.length-1))%indTabs.length];
+    selectInd(n,true);
+  });
+});
+renderInd('salon');
+
+// ▼ フォームの送信先（Google Apps Script のウェブアプリURL）。設定後はシートへの保存・自動返信メール・通知メールが動きます
+const FORM_ENDPOINT='';
+const LINE_ADD='https://lin.ee/5Yg4pq3';
+const LINE_OA_MSG='https://line.me/R/oaMessage/@801fzmcf/?';
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target, out=document.getElementById('sent');
+  if(!f.checkValidity()){out.hidden=false;out.textContent='お名前・業種・メールアドレスをご確認ください。';return;}
+  const v=k=>f.elements[k].value.trim();
+  const data=new URLSearchParams({name:v('name'),biz:v('biz'),mail:v('mail'),msg:v('msg'),website:v('website'),page:location.href});
+  if(FORM_ENDPOINT){
+    const ok=navigator.sendBeacon&&navigator.sendBeacon(FORM_ENDPOINT,data);
+    if(!ok) fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',body:data,keepalive:true});
+  }
+  const text=['【LPフォームからのご相談】','お名前：'+v('name'),'業種：'+v('biz'),'ご相談内容：'+(v('msg')||'なし')].join('\n');
+  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  f.innerHTML='<div class="thanks"><h3>'+esc(v('name'))+' 様、ご相談ありがとうございます。</h3>'
+   +'<p>受付完了メールをお送りしました。<br>内容を確認のうえ、担当者よりご連絡いたします。</p>'
+   +'<p class="gift">業種別の導線サンプルはLINEでお届けします。<br>下のボタンからメッセージを送ってください。</p>'
+   +'<a class="btn btn-line" href="'+LINE_OA_MSG+encodeURIComponent(text)+'" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>LINEでサンプルを受け取る</a>'
+   +'<small>ボタンでLINEが開き、ご相談内容が入った状態になります。そのまま送信してください。うまく開かない場合は<a href="'+LINE_ADD+'" target="_blank" rel="noopener">こちらから友だち追加</a>してください。</small></div>';
+  f.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
